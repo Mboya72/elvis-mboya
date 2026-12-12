@@ -2,19 +2,18 @@ import ContactSection from "@/components/ContactSection";
 import { Footer } from "@/components/footer";
 import HeroSection from "@/components/HeroSection";
 import MagneticGrid from "@/components/MagneticGrid";
-import { Navbar } from "@/components/navbar";
 import StickyCards from "@/components/StickyCards";
 import WhatWeDo from "@/components/WhatWeDo";
 import React from "react";
 
 export const Homepage = () => {
   return (
-    <div>
+    <div className="flex flex-col min-h-screen relative">
       <HeroSection />
 
       <section
         id="about"
-        className="min-h-screen px-[4vw] py-20 bg-[var(--foreground)] text-[#0a0a0a] flex flex-col lg:flex-row justify-between gap-10 lg:gap-5"
+        className="relative z-10 min-h-screen px-[4vw] py-20 bg-[var(--foreground)] text-[#0a0a0a] flex flex-col lg:flex-row justify-between gap-10 lg:gap-5"
       >
         {/* Right (Moved to Top on Mobile) */}
         <div className="w-full lg:max-w-xl gap-5 flex flex-col order-1 lg:order-1">
@@ -232,17 +231,27 @@ export const Homepage = () => {
           </div>
         </div>
       </section>
-      <section id="clients" className="min-h-screen px-[4vw]">
+
+      <section id="clients" className="relative z-10 min-h-screen px-[4vw]">
         <MagneticGrid />
       </section>
-      <section id="works" className="min-h-screen bg-[var(--foreground)] px-[4vw]">
+
+      <section id="works" className="relative z-10 min-h-screen bg-[var(--foreground)] px-[4vw]">
         <StickyCards />
       </section>
-      <WhatWeDo />
+
+      <div className="relative z-10">
+        <WhatWeDo />
+      </div>
+
+      <div className="relative z-10">
         <ContactSection />
-      <footer id="footer" className="w-full">
-  <Footer />
-</footer>
+      </div>
+
+      {/* Footer wrapper guarantees it stays at the bottom of the flow */}
+      <footer id="footer" className="relative z-20 w-full mt-auto">
+        <Footer />
+      </footer>
     </div>
   );
 };
