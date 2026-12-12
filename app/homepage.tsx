@@ -8,12 +8,13 @@ import React from "react";
 
 export const Homepage = () => {
   return (
-    <div className="flex flex-col min-h-screen relative">
+    <div className="flex flex-col min-h-screen w-full bg-[var(--background)]">
       <HeroSection />
 
+      {/* ABOUT SECTION */}
       <section
         id="about"
-        className="relative z-10 min-h-screen px-[4vw] py-20 bg-[var(--foreground)] text-[#0a0a0a] flex flex-col lg:flex-row justify-between gap-10 lg:gap-5"
+        className="w-full min-h-screen px-[4vw] py-20 bg-[var(--foreground)] text-[#0a0a0a] flex flex-col lg:flex-row justify-between gap-10 lg:gap-5"
       >
         {/* Right (Moved to Top on Mobile) */}
         <div className="w-full lg:max-w-xl gap-5 flex flex-col order-1 lg:order-1">
@@ -28,83 +29,46 @@ export const Homepage = () => {
           <div className="border border-[#0a0a0a] p-4 rounded-xl">
             <h2 className="text-xl font-bold mb-4">Software Skills</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Photoshop */}
-              <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  Ps
-                </div>
+               <div className="flex items-center gap-3">
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">Ps</div>
                 <div>
-                  <p className="text-sm font-bold leading-tight">
-                    Adobe Photoshop
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Design, Photomanipulation
-                  </p>
+                  <p className="text-sm font-bold leading-tight">Adobe Photoshop</p>
+                  <p className="text-xs text-gray-400">Design, Photomanipulation</p>
                 </div>
               </div>
-
-              {/* After Effects */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  Ae
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">Ae</div>
                 <div>
-                  <p className="text-sm font-bold leading-tight">
-                    Adobe After Effects
-                  </p>
+                  <p className="text-sm font-bold leading-tight">Adobe After Effects</p>
                   <p className="text-xs text-gray-400">Motion Graphics</p>
                 </div>
               </div>
-
-              {/* Illustrator */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  Ai
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">Ai</div>
                 <div>
-                  <p className="text-sm font-bold leading-tight">
-                    Adobe Illustrator
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Illustration, Vector Design
-                  </p>
+                  <p className="text-sm font-bold leading-tight">Adobe Illustrator</p>
+                  <p className="text-xs text-gray-400">Illustration, Vector Design</p>
                 </div>
               </div>
-
-              {/* Adobe XD */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  Xd
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">Xd</div>
                 <div>
                   <p className="text-sm font-bold leading-tight">Adobe XD</p>
                   <p className="text-xs text-gray-400">UI Design</p>
                 </div>
               </div>
-
-              {/* InDesign */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  Id
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">Id</div>
                 <div>
-                  <p className="text-sm font-bold leading-tight">
-                    Adobe InDesign
-                  </p>
+                  <p className="text-sm font-bold leading-tight">Adobe InDesign</p>
                   <p className="text-xs text-gray-400">Advanced typography</p>
                 </div>
               </div>
-
-              {/* Figma */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  Figma
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">Figma</div>
                 <div>
                   <p className="text-sm font-bold leading-tight">Figma</p>
-                  <p className="text-xs text-gray-400">
-                    UI/UX Design, Prototyping
-                  </p>
+                  <p className="text-xs text-gray-400">UI/UX Design, Prototyping</p>
                 </div>
               </div>
             </div>
@@ -114,51 +78,28 @@ export const Homepage = () => {
           <div className="border border-[#0a0a0a] p-3 rounded-xl">
             <h2 className="text-xl font-bold mb-4">Programming Skills</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* JavaScript */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  JS
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">JS</div>
                 <p className="text-sm font-bold">Javascript</p>
               </div>
-
-              {/* HTML */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  H5
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">H5</div>
                 <p className="text-sm font-bold">HTML</p>
               </div>
-
-              {/* CSS */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  CSS
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">CSS</div>
                 <p className="text-sm font-bold">CSS</p>
               </div>
-
-              {/* Python */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  Py
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">Py</div>
                 <p className="text-sm font-bold">Python</p>
               </div>
-
-              {/* TypeScript */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  TS
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">TS</div>
                 <p className="text-sm font-bold">TypeScript</p>
               </div>
-
-              {/* Tailwind */}
               <div className="flex items-center gap-3">
-                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">
-                  TW
-                </div>
+                <div className="bg-[#0a0a0a] text-[var(--foreground)] font-bold rounded w-10 h-10 flex items-center justify-center text-sm shrink-0">TW</div>
                 <p className="text-sm font-bold">Tailwind CSS</p>
               </div>
             </div>
@@ -167,7 +108,6 @@ export const Homepage = () => {
 
         {/* Middle */}
         <div className="w-full lg:max-w-md flex flex-col gap-6 lg:gap-10 text-[color:var(--background)] order-2 lg:order-2">
-          {/* Bio Paragraph */}
           <p className="text-base lg:text-lg leading-relaxed mb-4">
             I'm a multidisciplinary designer and developer passionate about
             turning ideas into meaningful digital experiences. With a strong
@@ -178,20 +118,14 @@ export const Homepage = () => {
             driven by purpose — to design with clarity, develop with precision,
             and deliver results that inspire.
           </p>
-
-          {/* Education */}
           <div className="border border-[#0a0a0a] rounded-xl p-4">
             <h2 className="text-xl font-bold mb-3">Education</h2>
             <div>
               <p className="text-sm font-bold">2024 - 2025</p>
               <p className="text-base font-semibold">Moringa School</p>
-              <p className="text-xs text-gray-400">
-                Certificate in Software Engineering
-              </p>
+              <p className="text-xs text-gray-400">Certificate in Software Engineering</p>
             </div>
           </div>
-
-          {/* Languages */}
           <div className="border border-[#0a0a0a] rounded-xl p-4">
             <h2 className="text-xl font-bold mb-3">Languages</h2>
             <div className="flex justify-between text-sm">
@@ -199,8 +133,6 @@ export const Homepage = () => {
               <p>English</p>
             </div>
           </div>
-
-          {/* Hobbies */}
           <div className="border border-[#0a0a0a] rounded-xl p-4">
             <h2 className="text-xl font-bold mb-3">Hobbies</h2>
             <div className="grid grid-cols-2 gap-y-2 text-sm">
@@ -232,24 +164,28 @@ export const Homepage = () => {
         </div>
       </section>
 
-      <section id="clients" className="relative z-10 min-h-screen px-[4vw]">
+      {/* CLIENTS SECTION */}
+      <section id="clients" className="w-full min-h-screen px-[4vw]">
         <MagneticGrid />
       </section>
 
-      <section id="works" className="relative z-10 min-h-screen bg-[var(--foreground)] px-[4vw]">
+      {/* WORKS SECTION - Removed relative wrapper to prevent GSAP pin blocking */}
+      <section id="works" className="w-full bg-[var(--foreground)]">
         <StickyCards />
       </section>
 
-      <div className="relative z-10">
+      {/* WHAT WE DO SECTION */}
+      <section className="w-full">
         <WhatWeDo />
-      </div>
+      </section>
 
-      <div className="relative z-10">
+      {/* CONTACT SECTION */}
+      <section className="w-full">
         <ContactSection />
-      </div>
+      </section>
 
-      {/* Footer wrapper guarantees it stays at the bottom of the flow */}
-      <footer id="footer" className="relative z-20 w-full mt-auto">
+      {/* FOOTER */}
+      <footer id="footer" className="w-full mt-auto">
         <Footer />
       </footer>
     </div>

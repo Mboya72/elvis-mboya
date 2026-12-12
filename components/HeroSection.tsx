@@ -75,7 +75,7 @@ export default function HeroSection() {
 
       titleSplit.lines.forEach((line) => {
         const wrapper = document.createElement("div");
-        wrapper.className = "relative block w-max max-w-full mx-auto";
+        wrapper.className = "relative block w-max max-w-full";
 
         line.parentNode?.insertBefore(wrapper, line);
         wrapper.appendChild(line);
@@ -102,7 +102,7 @@ export default function HeroSection() {
 
       descSplit.lines.forEach((line) => {
         const wrapper = document.createElement("div");
-        wrapper.className = "relative block w-max max-w-full mx-auto";
+        wrapper.className = "relative block w-max max-w-full";
 
         line.parentNode?.insertBefore(wrapper, line);
         wrapper.appendChild(line);
@@ -177,12 +177,19 @@ export default function HeroSection() {
           duration: 0.5,
         });
 
-        // Overlay Wipe
-        tl.to(overlay, {
-          "--wipe": "360deg",
-          duration: 1,
-          ease: "power3.inOut",
-        });
+        // Overlay Wipe - FIXED
+        tl.to(
+          overlay,
+          {
+            "--wipe": "360deg",
+            duration: 1,
+            ease: "power3.inOut",
+            // CRITICAL: Disable pointer events and hide the overlay so it stops blocking clicks
+            onComplete: () => {
+              gsap.set(overlay, { pointerEvents: "none", display: "none" });
+            },
+          }
+        );
 
         // Navbar Drop
         tl.to(nav, { y: 0, duration: 1, ease: "power3.out" }, "-=0.65");
@@ -292,48 +299,48 @@ export default function HeroSection() {
       </div>
 
       {/* NAVBAR */}
-      <div className="nav-wrapper pointer-events-auto fixed left-0 z-[110] w-full">
-  <Navbar />
-</div>
+      <div className="nav-wrapper pointer-events-auto fixed left-0 top-0 z-[110] w-full">
+        <Navbar />
+      </div>
 
       {/* HERO SECTION */}
       <section
-  id="hero"
-  className="mt-15 flex px-[4vw] min-h-[87vh] w-full flex-col items-start justify-start overflow-hidden pt-24"
->
-  {/* Title */}
-  <h2 className="hero-title mb-4 text-2xl font-[var(--font-manrope)]">
-    Elvis Mboya Designs
-  </h2>
+        id="hero"
+        className="mt-15 flex px-[4vw] min-h-[87vh] w-full flex-col items-start justify-start overflow-hidden pt-24"
+      >
+        {/* Title */}
+        <h2 className="hero-title mb-4 text-2xl font-[var(--font-manrope)]">
+          Elvis Mboya Designs
+        </h2>
 
-  {/* Image container */}
-  <div className="hero-image relative mb-6 w-full max-w-8xl">
-    <img
-      src="/images/portfolio.png"
-      alt="portfolio"
-      className="h-auto w-full object-cover"
-    />
-  </div>
+        {/* Image container */}
+        <div className="hero-image relative mb-6 w-full max-w-8xl">
+          <img
+            src="/images/portfolio.png"
+            alt="portfolio"
+            className="h-auto w-full object-cover"
+          />
+        </div>
 
-  {/* Description */}
-  <div className="hero-description w-full text-left">
-    <p className="text-xl font-thin md:text-2xl lg:text-2xl ">
-      Designing with precision, coding with intention{" "}
-      <br className="hidden md:block" />
-      for brands, startups, and entrepreneurs ready{" "}
-      <br className="hidden md:block" />
-      to grow through smart digital experiences.
-    </p>
-  </div>
+        {/* Description */}
+        <div className="hero-description w-full text-left">
+          <p className="text-xl font-thin md:text-2xl lg:text-2xl">
+            Designing with precision, coding with intention{" "}
+            <br className="hidden md:block" />
+            for brands, startups, and entrepreneurs ready{" "}
+            <br className="hidden md:block" />
+            to grow through smart digital experiences.
+          </p>
+        </div>
 
-  {/* Skills */}
-  <div className="mt-10 flex w-full flex-wrap justify-start gap-4 text-left text-lg font-[var(--font-jetbrains)] md:justify-between md:text-2xl">
-    <p className="hero-skill">Graphic Design</p>
-    <p className="hero-skill">Visual Artist</p>
-    <p className="hero-skill">UI/UX Design</p>
-    <p className="hero-skill">Web Development</p>
-  </div>
-</section>
+        {/* Skills */}
+        <div className="mt-10 flex w-full flex-wrap justify-start gap-4 text-left text-lg font-[var(--font-jetbrains)] md:justify-between md:text-2xl">
+          <p className="hero-skill">Graphic Design</p>
+          <p className="hero-skill">Visual Artist</p>
+          <p className="hero-skill">UI/UX Design</p>
+          <p className="hero-skill">Web Development</p>
+        </div>
+      </section>
     </main>
   );
 }
