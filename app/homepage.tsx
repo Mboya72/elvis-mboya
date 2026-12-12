@@ -1,36 +1,16 @@
+import ContactSection from "@/components/ContactSection";
+import { Footer } from "@/components/footer";
+import HeroSection from "@/components/HeroSection";
 import MagneticGrid from "@/components/MagneticGrid";
 import { Navbar } from "@/components/navbar";
+import StickyCards from "@/components/StickyCards";
+import WhatWeDo from "@/components/WhatWeDo";
 import React from "react";
 
 export const Homepage = () => {
   return (
     <div>
-      <div className="sticky top-4 z-50">
-        <Navbar />
-      </div>
-
-      <section
-        id="hero"
-        className="px-[4vw] mt-15 min-h-[87vh] w-full overflow-hidden flex flex-col justify-center"
-      >
-        <h2 className="text-2xl mb-4">Elvis Mboya Designs</h2>
-        <img 
-          src="/images/portfolio.png" 
-          alt="portfolio" 
-          className="w-full max-w-8xl mx-auto object-cover mb-6"
-        />
-        <p className="text-xl md:text-2xl lg:text-[30px] text-center font-thin leading-tight">
-          Designing with precision, coding with intention <br className="hidden md:block" />
-          for brands, startups, and entrepreneurs ready <br className="hidden md:block" />
-          to grow through smart digital experiences.
-        </p>
-        <div className="mt-10 flex flex-wrap justify-center md:justify-between gap-4 text-lg md:text-2xl text-center">
-          <p>Graphic Design</p>
-          <p>Visual Artist</p>
-          <p>UI/UX Design</p>
-          <p>Web Development</p>
-        </div>
-      </section>
+      <HeroSection />
 
       <section
         id="about"
@@ -255,9 +235,14 @@ export const Homepage = () => {
       <section id="clients" className="min-h-screen px-[4vw]">
         <MagneticGrid />
       </section>
-      <section id="works" className="min-h-screen px-[4vw]"></section>
-      <section id="book" className="min-h-screen px-[4vw]"></section>
-      <footer id="footer" className="min-h-screen px-[4vw]"></footer>
+      <section id="works" className="min-h-screen bg-[var(--foreground)] px-[4vw]">
+        <StickyCards />
+      </section>
+      <WhatWeDo />
+        <ContactSection />
+      <footer id="footer" className="w-full">
+  <Footer />
+</footer>
     </div>
   );
 };

@@ -11,7 +11,7 @@ export const Navbar = () => {
 
         {/* Hidden on mobile/tablet, shows on large screens */}
         <div className="hidden lg:flex gap-8 xl:gap-16">
-          <a href="/Homepage" className="hover:text-[var(--main)] transition-colors">Home</a>
+          <a href="/" className="hover:text-[var(--main)] transition-colors">Home</a>
           <a href="/Work" className="hover:text-[var(--main)] transition-colors">Works</a>
           <a href="/about" className="hover:text-[var(--main)] transition-colors">About</a>
           <a href="/Shop" className="hover:text-[var(--main)] transition-colors">Shop</a>
