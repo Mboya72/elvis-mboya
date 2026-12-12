@@ -141,8 +141,8 @@ export default function StickyCards() {
       ref={containerRef}
       className="relative h-[100svh] w-full overflow-hidden [perspective:1000px]"
     >
-      <h1 className="absolute left-1/2 top-12 z-10 -translate-x-1/2 font-[family-name:var(--font-barlow)] text-[3rem] font-extrabold uppercase leading-none text-black">
-        Projects
+      <h1 className="absolute left-1/2 top-[6.5vh] z-10 -translate-x-1/2 text-[44px] font-extrabold uppercase text-black">
+        Works
       </h1>
 
       {cardData.map((card, i) => (
@@ -151,7 +151,7 @@ export default function StickyCards() {
           ref={(el) => {
             if (el) cardsRef.current[i] = el;
           }}
-          className={`absolute left-1/2 top-1/2 flex h-[75%] w-[calc(100%-4rem)] origin-bottom flex-col items-center justify-center gap-4 rounded-2xl p-10 text-white will-change-transform md:h-[60%] md:w-[65%] md:flex-row ${card.bgClass} ${card.zClass}`}
+          className={`absolute left-1/2 top-1/2 flex h-[72%] w-[calc(100%-4rem)] origin-bottom flex-col items-center justify-center gap-4 rounded-2xl p-10 text-white will-change-transform md:h-[60%] md:w-[65%] md:flex-row ${card.bgClass} ${card.zClass}`}
         >
           <div className="flex h-full w-full flex-1 flex-col justify-between p-2 md:w-auto">
             <p className="font-[family-name:var(--font-dm-mono)] text-[0.9rem] uppercase">
