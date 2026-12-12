@@ -65,7 +65,7 @@ export const Navbar = () => {
         <div className="flex items-center gap-4">
           <Link
             // Glass-like button styling
-            className="border border-black/10 bg-white/50 backdrop-blur-md font-medium hover:border-[var(--main)] hover:text-[var(--main)] py-2 px-4 text-sm md:text-base whitespace-nowrap transition-all hidden md:block shadow-sm hover:shadow-md"
+            className="border border-[var(--foreground)]/10 bg-black/50 backdrop-blur-md font-medium hover:border-[var(--main)] hover:text-[var(--main)] py-2 px-4 text-sm md:text-base whitespace-nowrap transition-all hidden md:block shadow-sm hover:shadow-md"
             href="#book"
           >
             Get In Touch
@@ -123,7 +123,7 @@ export const Navbar = () => {
           <Link
             href="#book"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="border border-black/10 bg-white/50 text-center font-medium py-2 px-4 mt-2 hover:border-[var(--main)] hover:text-[var(--main)] transition-all shadow-sm"
+            className="border border-[var(--foreground)]/10 bg-[var(--background)]/50 text-center font-medium py-2 px-4 mt-2 hover:border-[var(--main)] hover:text-[var(--main)] transition-all shadow-sm"
           >
             Get In Touch
           </Link>

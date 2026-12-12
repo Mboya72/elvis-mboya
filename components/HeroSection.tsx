@@ -306,7 +306,7 @@ export default function HeroSection() {
       {/* HERO SECTION */}
       <section
         id="hero"
-        className="mt-15 flex px-[4vw] min-h-[87vh] w-full flex-col items-start justify-start overflow-hidden pt-24"
+        className="mt-15 flex px-[4vw] min-h-[87vh] w-full flex-col items-start justify-center overflow-hidden pt-24"
       >
         {/* Title */}
         <h2 className="hero-title mb-4 text-2xl font-[var(--font-manrope)]">
@@ -323,18 +323,17 @@ export default function HeroSection() {
         </div>
 
         {/* Description */}
-        <div className="hero-description w-full text-left">
-          <p className="text-xl font-thin md:text-2xl lg:text-2xl">
+        <div className="hero-description w-full justify-center flex text-lg md:text-left md:text-xl lg:text-2xl">
+          <div><p className="text-xl font-thin md:text-2xl lg:text-2xl">
             Designing with precision, coding with intention{" "}
             <br className="hidden md:block" />
             for brands, startups, and entrepreneurs ready{" "}
             <br className="hidden md:block" />
             to grow through smart digital experiences.
-          </p>
+          </p></div>
         </div>
-
         {/* Skills */}
-        <div className="mt-10 flex w-full flex-wrap justify-start gap-4 text-left text-lg font-[var(--font-jetbrains)] md:justify-between md:text-2xl">
+        <div className="mt-10 flex w-full flex-wrap justify-center gap-4 text-left text-lg font-[var(--font-jetbrains)] md:justify-between md:text-2xl">
           <p className="hero-skill">Graphic Design</p>
           <p className="hero-skill">Visual Artist</p>
           <p className="hero-skill">UI/UX Design</p>
