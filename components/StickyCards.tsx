@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import Image from "next/image";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -139,39 +140,73 @@ export default function StickyCards() {
   return (
     <section
       ref={containerRef}
-      className="relative h-[100svh] w-full overflow-hidden [perspective:1000px]"
+      className="relative h-[100svh] w-full overflow-hidden [perspective:1000px] bg-[var(--foreground)]" // Added bg just in case
     >
-      <h1 className="absolute left-1/2 top-[6.5vh] z-10 -translate-x-1/2 text-[44px] font-extrabold uppercase text-black">
+      {/* Title */}
+      <h1 className="absolute left-1/2 top-[6.5vh] z-20 -translate-x-1/2 font-[family-name:var(--font-barlow)] text-[44px] font-extrabold uppercase text-[var(--background)]">
         Works
       </h1>
 
-      {cardData.map((card, i) => (
-        <div
-          key={card.id}
-          ref={(el) => {
-            if (el) cardsRef.current[i] = el;
-          }}
-          className={`absolute left-1/2 top-1/2 flex h-[72%] w-[calc(100%-4rem)] origin-bottom flex-col items-center justify-center gap-4 rounded-2xl p-10 text-white will-change-transform md:h-[60%] md:w-[65%] md:flex-row ${card.bgClass} ${card.zClass}`}
+      {/* Cards Container - shifted up slightly to make room for the button */}
+      <div className="absolute inset-0 z-10 flex h-full w-full items-center justify-center top-[-4vh]">
+        {cardData.map((card, i) => (
+          <div
+            key={card.id}
+            ref={(el) => {
+              if (el) cardsRef.current[i] = el;
+            }}
+            className={`absolute left-1/2 top-1/2 flex h-[72%] w-[calc(100%-4rem)] origin-bottom flex-col items-center justify-center gap-4 rounded-2xl p-10 text-white will-change-transform md:h-[60%] md:w-[65%] md:flex-row ${card.bgClass} ${card.zClass}`}
+          >
+            <div className="flex h-full w-full flex-1 flex-col justify-between p-2 md:w-auto">
+              <p className="font-[family-name:var(--font-dm-mono)] text-[0.9rem] uppercase">
+                {card.label}
+              </p>
+              <h1 className="font-[family-name:var(--font-barlow)] text-[3rem] font-extrabold uppercase leading-none">
+                {card.title}
+              </h1>
+            </div>
+            <div className="relative h-full w-full flex-1 overflow-hidden rounded-xl md:w-auto">
+              <Image
+                src={card.img}
+                alt={card.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* More Works Button - Absolute positioned at the bottom */}
+      <div className="absolute bottom-8 left-0 z-20 flex w-full justify-center md:bottom-12">
+        <Link
+          href="/works" 
+          className="group relative flex items-center gap-4 overflow-hidden rounded-full border border-[var(--background)]/30 px-8 py-3 md:py-4 font-[family-name:var(--font-jetbrains)] text-xs md:text-sm font-medium uppercase tracking-widest text-[var(--background)] transition-all duration-300 hover:border-[var(--main)]"
         >
-          <div className="flex h-full w-full flex-1 flex-col justify-between p-2 md:w-auto">
-            <p className="font-[family-name:var(--font-dm-mono)] text-[0.9rem] uppercase">
-              {card.label}
-            </p>
-            <h1 className="font-[family-name:var(--font-barlow)] text-[3rem] font-extrabold uppercase leading-none">
-              {card.title}
-            </h1>
+          {/* Background Hover Fill */}
+          <div className="absolute inset-0 h-full w-0 bg-[var(--main)] transition-all duration-500 ease-out group-hover:w-full" />
+          
+          <span className="relative z-10 transition-colors duration-300 group-hover:text-[#0a0a0a]">
+            View More Works
+          </span>
+          
+          <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)] transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-[#0a0a0a] group-hover:text-[var(--main)]">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </div>
-          <div className="relative h-full w-full flex-1 overflow-hidden rounded-xl md:w-auto">
-            <Image
-              src={card.img}
-              alt={card.title}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      ))}
+        </Link>
+      </div>
     </section>
   );
 }
