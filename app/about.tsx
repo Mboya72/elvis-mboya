@@ -1,7 +1,7 @@
 import React from 'react'
 
-export const About = () => {
+export const  work = () => {
   return (
-    <div>About</div>
+    <div>Work</div>
   )
 }
