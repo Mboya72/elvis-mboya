@@ -134,7 +134,7 @@ export default function HeroSection() {
       // 4. Main Animation Timeline
       ctx = gsap.context(() => {
         // Initial States
-        gsap.set(nav, { y: -300 });
+        
         gsap.set(titleLines, { opacity: 0 });
         gsap.set(descLines, { opacity: 0 });
         gsap.set(allBlocks, { scaleX: 0, transformOrigin: "left center" });
@@ -299,9 +299,12 @@ export default function HeroSection() {
       </div>
 
       {/* NAVBAR */}
-      <div className="nav-wrapper pointer-events-auto fixed left-0 top-0 z-[110] w-full">
-        <Navbar />
-      </div>
+<div
+  className="nav-wrapper pointer-events-auto fixed left-0 top-0 z-[110] w-full"
+  style={{ transform: "translateY(-300px)" }}
+>
+  <Navbar />
+</div>
 
       {/* HERO SECTION */}
       <section

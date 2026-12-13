@@ -97,7 +97,7 @@ export default function Shop() {
       </div>
 
       {/* HERO */}
-      <section className="px-[4vw] pt-40 pb-20 w-full">
+      <section className="px-[4vw] pt-10 pb-20 w-full">
         <div className="flex items-end justify-between border-b border-[var(--foreground)]/15 pb-6 mb-10">
           <p className="text-sm uppercase tracking-[0.2em] text-[var(--main)]">
             Shop

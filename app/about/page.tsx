@@ -5,28 +5,76 @@ import Link from "next/link";
 export const metadata = {
   title: "About — Elvis Mboya Designs",
   description:
-    "Multidisciplinary designer and developer crafting precise digital experiences for brands, startups, and entrepreneurs.",
+    "Software developer, graphic and UI/UX designer, and traditional + 3D artist based in Nairobi.",
 };
 
-const expertise = [
-  { label: "Graphic Design", detail: "Brand systems, print, editorial" },
-  { label: "UI / UX Design", detail: "Product interfaces, prototyping" },
-  { label: "Web Development", detail: "Next.js, React, GSAP" },
-  { label: "Motion & 3D", detail: "After Effects, Blender" },
+const disciplines = [
+  {
+    number: "01",
+    title: "Software Development",
+    tagline: "Building with intention, not just function.",
+    description:
+      "I build production-ready web applications with Next.js, React, TypeScript, and Tailwind. From architecture to deployment, I care about performance, accessibility, and code that other developers can read six months from now. My work spans interactive marketing sites, product dashboards, and full-stack apps with GSAP-driven motion baked in.",
+    highlights: [
+      "Next.js · React · TypeScript",
+      "Tailwind · GSAP · Framer Motion",
+      "API design, auth, deployment",
+    ],
+  },
+  {
+    number: "02",
+    title: "Graphic Design",
+    tagline: "Visual systems that speak before words do.",
+    description:
+      "Brand identity, editorial layout, print, and digital asset design. I work in the space between a client's intent and the audience's first impression — building visual systems (logos, type, color, voice) that feel cohesive across every surface a brand lives on, from a business card to a billboard.",
+    highlights: [
+      "Brand identity & logo systems",
+      "Editorial, print & packaging",
+      "Illustrator · Photoshop · InDesign",
+    ],
+  },
+  {
+    number: "03",
+    title: "UI / UX Design",
+    tagline: "Interfaces people don't have to think about.",
+    description:
+      "Research-led product design: user flows, wireframes, high-fidelity interfaces, and interactive prototypes. I design systems that scale — reusable component libraries, design tokens, and documented patterns — so the experience stays consistent from screen 1 to screen 100, and the handoff to engineering is frictionless.",
+    highlights: [
+      "User research & flows",
+      "Design systems & components",
+      "Figma · prototyping · handoff",
+    ],
+  },
+  {
+    number: "04",
+    title: "Traditional & 3D Art",
+    tagline: "Where precision meets hand and habit.",
+    description:
+      "Outside the screen, I work in pen, pencil, and paint — studies in line, form, and light that feed directly back into my digital work. On the 3D side, I model, texture, and render in Blender: product mockups, sculptural forms, and photoreal compositions for brand and editorial use. The patience of traditional media and the precision of 3D are the same discipline, different tools.",
+    highlights: [
+      "Pen, pencil, and painting",
+      "3D modeling & rendering (Blender)",
+      "Product & editorial composition",
+    ],
+  },
 ];
 
 const tools = [
-  "Adobe Photoshop",
-  "Illustrator",
-  "After Effects",
-  "InDesign",
-  "Figma",
-  "Framer",
   "Next.js",
+  "React",
   "TypeScript",
   "Tailwind CSS",
   "GSAP",
+  "Framer Motion",
+  "Node.js",
   "Python",
+  "Figma",
+  "Adobe Illustrator",
+  "Adobe Photoshop",
+  "Adobe InDesign",
+  "Adobe After Effects",
+  "Blender",
+  "Framer",
 ];
 
 const timeline = [
@@ -46,7 +94,7 @@ const timeline = [
     year: "2019 — 2022",
     title: "Visual Artist",
     org: "Studio practice",
-    note: "Painting, pencil, and biro illustration",
+    note: "Pen, pencil, paint, and 3D studies",
   },
 ];
 
@@ -58,32 +106,32 @@ export default function About() {
       </div>
 
       {/* HERO */}
-      <section className="px-[4vw] pt-40 pb-24 w-full">
+      <section className="px-[4vw] pt-10 pb-24 w-full">
         <p className="text-sm uppercase tracking-[0.2em] text-[var(--main)] mb-6">
           About
         </p>
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-semibold leading-[0.95] tracking-tight max-w-5xl">
-          Designing with clarity.
+          Four disciplines,
           <br />
-          Developing with{" "}
-          <span className="text-[var(--main)]">precision.</span>
+          one{" "}
+          <span className="text-[var(--main)]">practice.</span>
         </h1>
         <p className="mt-10 text-lg md:text-xl text-[var(--foreground)]/70 max-w-2xl leading-relaxed">
-          I'm Elvis Mboya — a multidisciplinary designer and developer turning
-          ideas into meaningful digital experiences. Every pixel, color, and
-          line of code is driven by purpose: to build work that looks beautiful
-          and functions flawlessly.
+          I'm Elvis Mboya — a software developer, graphic and UI/UX designer,
+          and traditional + 3D artist. I don't treat these as separate careers;
+          they're four lenses on the same question: how do you make something
+          that's beautiful, useful, and built to last?
         </p>
       </section>
 
       {/* PROFILE + BIO */}
       <section className="px-[4vw] pb-24 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         <div className="w-full">
-          <div className="relative w-full aspect-[4/5] overflow-hidden border border-[var(--foreground)]/15">
+          <div className="relative w-full aspect-[6/5] overflow-hidden bg-[var(--foreground)] border border-[var(--foreground)]/15">
             <img
               src="/images/elvis.png"
               alt="Portrait of Elvis Mboya"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-[80%] h-[80%] object-center m-auto "
             />
           </div>
           <div className="mt-4 flex justify-between text-xs uppercase tracking-[0.18em] text-[var(--foreground)]/50">
@@ -93,31 +141,105 @@ export default function About() {
         </div>
 
         <div className="flex flex-col gap-8">
-          <p className="text-xl md:text-2xl leading-relaxed text-[var(--foreground)]/85">
-            I bridge creativity and code. With roots in graphic design, web
-            design, and UI/UX, I craft visuals that don't just look good — they
-            work beautifully, tell stories, and elevate brands.
-          </p>
-          <p className="text-base md:text-lg leading-relaxed text-[var(--foreground)]/60">
-            My practice sits at the intersection of aesthetics and engineering.
-            I design the system, then build it — from brand identity and
-            interface design to production-ready front-end code with motion at
-            its core.
-          </p>
+  <p className="text-xl md:text-2xl leading-relaxed text-[var(--foreground)]/85">
+    I bridge creativity and code. My work sits at the intersection of
+    aesthetics and engineering — design decisions that hold up under
+    real-world use, and code that serves the design instead of fighting it.
+  </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-            {expertise.map((item) => (
-              <div
-                key={item.label}
-                className="border border-[var(--foreground)]/15 p-5 hover:border-[var(--main)] transition-colors"
-              >
-                <p className="text-base font-semibold mb-1">{item.label}</p>
-                <p className="text-sm text-[var(--foreground)]/50">
-                  {item.detail}
-                </p>
+  <p className="text-base md:text-lg leading-relaxed text-[var(--foreground)]/60">
+    A typical project might start as a pen sketch, move into Figma, then
+    ship as a Next.js app with GSAP motion. The same project might end with
+    a 3D render for the launch campaign. That range is the point — it lets
+    me carry an idea all the way from first mark to production, without
+    handing it off to three different people along the way.
+  </p>
+
+  <p className="text-base md:text-lg leading-relaxed text-[var(--foreground)]/60">
+    I started as a traditional artist — pen, pencil, and paint — long before
+    I opened a code editor. That background shapes how I approach
+    interfaces: composition first, then hierarchy, then motion. The tools
+    changed; the discipline of looking closely didn't.
+  </p>
+
+  <p className="text-base md:text-lg leading-relaxed text-[var(--foreground)]/60">
+    Today I work primarily with brands, startups, and entrepreneurs across
+    East Africa and remotely worldwide — often as the single point of
+    contact for a project that needs identity, interface, and build under
+    one roof. If your project needs more than one discipline to ship well,
+    that's exactly the kind of work I want to be doing.
+  </p>
+
+  {/* Quick facts strip — gives the section weight without a wall of text */}
+  <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--foreground)]/15 border border-[var(--foreground)]/15">
+    {[
+      { k: "Based in", v: "Nairobi, KE" },
+      { k: "Working since", v: "2024" },
+      { k: "Focus", v: "Design + Code" },
+      { k: "Availability", v: "Open" },
+    ].map((item) => (
+      <div key={item.k} className="bg-[var(--background)] p-4">
+        <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--foreground)]/40 mb-1">
+          {item.k}
+        </p>
+        <p className="text-sm font-semibold text-[var(--foreground)]">
+          {item.v}
+        </p>
+      </div>
+    ))}
+  </div>
+
+  {/* Signature line */}
+  <p className="text-sm uppercase tracking-[0.2em] text-[var(--main)] mt-2">
+    — Elvis Mboya
+  </p>
+</div>
+      </section>
+
+      {/* DISCIPLINES — the four descriptions you asked for */}
+      <section className="px-[4vw] pb-24 w-full">
+        <div className="flex items-end justify-between mb-12 border-b border-[var(--foreground)]/15 pb-4">
+          <h2 className="text-2xl md:text-4xl font-semibold">What I Do</h2>
+          <span className="text-sm text-[var(--foreground)]/50">
+            {disciplines.length.toString().padStart(2, "0")} disciplines
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[var(--foreground)]/15 border border-[var(--foreground)]/15">
+          {disciplines.map((d) => (
+            <div
+              key={d.number}
+              className="bg-[var(--background)] p-8 md:p-10 flex flex-col gap-4 hover:bg-[var(--foreground)]/5 transition-colors"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <span className="text-sm uppercase tracking-[0.2em] text-[var(--main)]">
+                  {d.number}
+                </span>
+                <span className="text-xs text-[var(--foreground)]/40">
+                  {d.highlights[0]}
+                </span>
               </div>
-            ))}
-          </div>
+
+              <h3 className="text-2xl md:text-3xl font-semibold leading-tight">
+                {d.title}
+              </h3>
+              <p className="text-sm uppercase tracking-[0.15em] text-[var(--main)]/80">
+                {d.tagline}
+              </p>
+              <p className="text-base text-[var(--foreground)]/70 leading-relaxed">
+                {d.description}
+              </p>
+
+              <ul className="mt-2 flex flex-col gap-1.5 text-sm text-[var(--foreground)]/60">
+                {d.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-2">
+                    <span className="text-[var(--main)] mt-[2px]">—</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
