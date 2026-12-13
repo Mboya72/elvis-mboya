@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Urbanist } from "next/font/google";
 import "./globals.css";
+import TransitionProvider from "@/providers/TransitionProvider";
 
 const urbanist = Urbanist({
   variable: "--font-urbanist",
@@ -13,10 +14,12 @@ export const metadata: Metadata = {
   description: "Your website description",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${urbanist.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <TransitionProvider>{children}</TransitionProvider>
+      </body>
     </html>
   );
 }

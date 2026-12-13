@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link"; // if using Next.js
 
 export default function MagneticGrid() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -15,7 +16,7 @@ export default function MagneticGrid() {
     const firstItem = container.querySelector<HTMLElement>(".grid-item");
 
     const highlightColors = [
-      "#E24E1B", "#4381C1", "#F79824", "#04A777", 
+      "#E24E1B", "#4381C1", "#F79824", "#04A777",
       "#5B8C5A", "#2176FF", "#818D92", "#22AAA1",
     ];
 
@@ -33,7 +34,6 @@ export default function MagneticGrid() {
         }px, ${rect.top - containerRect.top}px)`;
         highlight.style.width = `${rect.width}px`;
         highlight.style.height = `${rect.height}px`;
-        // The highlight color will mix over the logos
         highlight.style.backgroundColor = element.dataset.color || "#fff";
       }
     };
@@ -61,10 +61,17 @@ export default function MagneticGrid() {
     };
   }, []);
 
+  // Define your clients with their project links
+  const clients = [
+    { name: "Dentists at the Place", img: "/images/dentists-at-the-place.png", alt: "Dentists", href: "/projects/dentists-at-the-place", imgWidth: "w-[60%]", bg: "bg-[#ccff00]" },
+    { name: "Konfidental", img: "/images/konfidental.png", alt: "Konfidental", href: "/projects/konfidental", imgWidth: "w-[70%]", bg: "bg-white" },
+    { name: "32 Studio", img: "/images/32tech.png", alt: "32 Studio", href: "/projects/32-studio", imgWidth: "w-[80%]", bg: "bg-[#1a1a1a]" },
+    { name: "Engsoft", img: "/images/engsoft.png", alt: "Engsoft", href: "/projects/engsoft", imgWidth: "w-[40%]", bg: "bg-white" },
+    { name: "VYEE", img: "/images/vyee.png", alt: "vyee", href: "/projects/vyee", imgWidth: "w-[40%]", bg: "bg-[#eef5fc]" },
+  ];
+
   return (
     <div id="clients" className="bg-[#0a0a0a] w-full min-h-screen flex flex-col relative py-16">
-      
-      {/* Added the Clients Title */}
       <h2 className="text-[var(--foreground)] text-center text-3xl md:text-7xl font-bold mb-10 z-10">
         Clients
       </h2>
@@ -73,37 +80,44 @@ export default function MagneticGrid() {
         ref={containerRef}
         className="relative w-full h-full flex items-center justify-center flex-1"
       >
-        {/* Changed to the 3-over-2 grid layout you wanted */}
         <div className="relative w-[90%] max-w-8xl flex flex-col border border-white/20">
-          
           {/* Top Row (3 columns) */}
           <div className="flex-1 flex flex-col md:flex-row justify-center items-center h-full border-b border-white/20">
-            {/* Client 1 */}
-            <div className="grid-item flex-1 flex justify-center items-center w-full py-[60px] md:py-0 md:h-[250px] border-b md:border-b-0 md:border-r border-white/20 cursor-crosshair bg-[#ccff00] overflow-hidden">
-              <img src="/images/dentist.png" alt="Dentists" className="w-full h-full object-cover" />
-            </div>
-            {/* Client 2 */}
-            <div className="grid-item flex-1 flex justify-center items-center w-full py-[60px] md:py-0 md:h-[250px] border-b md:border-b-0 md:border-r border-white/20 cursor-crosshair bg-white overflow-hidden">
-              <img src="/images/konfidental.png" alt="Konfidental" className="w-full h-full object-cover" />
-            </div>
-            {/* Client 3 */}
-            <div className="grid-item flex-1 flex justify-center items-center w-full py-[60px] md:py-0 md:h-[250px] cursor-crosshair bg-[#1a1a1a] overflow-hidden">
-              <img src="/images/32.png" alt="32 Studio" className="w-full h-full object-cover" />
-            </div>
+            {clients.slice(0, 3).map((client, i) => (
+              <Link
+                key={client.name}
+                href={client.href}
+                className={`grid-item flex-1 flex justify-center items-center w-full py-[60px] md:py-0 md:h-[250px] cursor-crosshair ${client.bg} overflow-hidden ${
+                  i < 2 ? "border-b md:border-b-0 md:border-r border-white/20" : ""
+                }`}
+              >
+                <img
+                  src={client.img}
+                  alt={client.alt}
+                  className={`${client.imgWidth} h-full object-contain`}
+                />
+              </Link>
+            ))}
           </div>
 
           {/* Bottom Row (2 columns) */}
           <div className="flex-1 flex flex-col md:flex-row justify-center items-center h-full">
-            {/* Client 4 */}
-            <div className="grid-item flex-1 flex justify-center items-center w-full py-[60px] md:py-0 md:h-[250px] border-b md:border-b-0 md:border-r border-white/20 cursor-crosshair bg-white overflow-hidden">
-              <img src="/images/engsoft.png" alt="Engsoft" className="w-full h-full object-cover" />
-            </div>
-            {/* Client 5 */}
-            <div className="grid-item flex-1 flex justify-center items-center w-full py-[60px] md:py-0 md:h-[250px] cursor-crosshair bg-[#eef5fc] overflow-hidden">
-              <img src="/images/wyee.png" alt="Wyee" className="w-full h-full object-cover" />
-            </div>
+            {clients.slice(3, 5).map((client, i) => (
+              <Link
+                key={client.name}
+                href={client.href}
+                className={`grid-item flex-1 flex justify-center items-center w-full py-[60px] md:py-0 md:h-[250px] cursor-crosshair ${client.bg} overflow-hidden ${
+                  i === 0 ? "border-b md:border-b-0 md:border-r border-white/20" : ""
+                }`}
+              >
+                <img
+                  src={client.img}
+                  alt={client.alt}
+                  className={`${client.imgWidth} h-full object-contain`}
+                />
+              </Link>
+            ))}
           </div>
-
         </div>
 
         {/* The Highlight Box */}
