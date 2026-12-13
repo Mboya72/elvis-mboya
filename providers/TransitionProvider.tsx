@@ -106,7 +106,7 @@ export default function TransitionProvider({ children }: { children: React.React
         ))}
       </div>
       <div className="transition-text">
-        <h1 ref={headingRef}>Your Brand Name</h1>
+        <h1 ref={headingRef}>EM Designs</h1>
       </div>
       {children}
     </TransitionRouter>
