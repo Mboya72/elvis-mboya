@@ -1,5 +1,8 @@
 // app/work/page.tsx
 import { Navbar } from "@/components/navbar";
+import { ServiceSection } from "@/components/ServiceSection";
+import Spotlight from "@/components/Spotlight";
+import {WorkSection} from "@/components/WorkSection";
 import Link from "next/link";
 
 export const metadata = {
@@ -99,8 +102,7 @@ export default function Work() {
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-semibold leading-[0.95] tracking-tight max-w-5xl">
           Selected projects,
           <br />
-          built with{" "}
-          <span className="text-[var(--main)]">intent.</span>
+          built with <span className="text-[var(--main)]">intent.</span>
         </h1>
         <p className="mt-10 text-lg md:text-xl text-[var(--foreground)]/70 max-w-2xl leading-relaxed">
           A curated set of brand systems, product interfaces, and web
@@ -117,92 +119,13 @@ export default function Work() {
             Handpicked
           </span>
         </div>
-
-        <div className="grid grid-cols-1 gap-16">
-          {featured.map((project, index) => (
-            <Link
-              key={project.slug}
-              href={`/work/${project.slug}`}
-              className="group block w-full"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-                {/* Meta */}
-                <div className="lg:col-span-3 order-2 lg:order-1">
-                  <p className="text-sm uppercase tracking-[0.18em] text-[var(--main)] mb-2">
-                    {String(index + 1).padStart(2, "0")} / {project.year}
-                  </p>
-                  <h3 className="text-2xl md:text-3xl font-semibold leading-tight mb-3 group-hover:text-[var(--main)] transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-[var(--foreground)]/60 mb-4">
-                    {project.category}
-                  </p>
-                  <p className="text-base text-[var(--foreground)]/70 max-w-sm">
-                    {project.description}
-                  </p>
-                </div>
-
-                {/* Image */}
-                <div className="lg:col-span-9 order-1 lg:order-2 w-full">
-                  <div className="relative w-full aspect-[16/10] overflow-hidden border border-[var(--foreground)]/15 bg-[#151515]">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="absolute inset-0 w-full h-full object-contain p-12 transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
       </section>
 
-      {/* ARCHIVE GRID */}
-      {others.length > 0 && (
-        <section className="px-[4vw] pb-20 w-full">
-          <div className="flex items-end justify-between border-b border-[var(--foreground)]/15 pb-4 mb-10">
-            <h2 className="text-2xl md:text-4xl font-semibold">Archive</h2>
-            <span className="text-sm text-[var(--foreground)]/50">
-              More work
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {others.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/work/${project.slug}`}
-                className="group block w-full"
-              >
-                <div className="relative w-full aspect-[4/3] overflow-hidden border border-[var(--foreground)]/15 bg-[#151515] mb-5">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="absolute inset-0 w-full h-full object-contain p-10 transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-semibold group-hover:text-[var(--main)] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-[var(--foreground)]/60 mt-1">
-                      {project.category}
-                    </p>
-                  </div>
-                  <span className="text-sm text-[var(--foreground)]/40">
-                    {project.year}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* SERVICES — Lenis smooth scroll + growing image rows */}
+      <Spotlight />
 
       {/* CTA */}
-      <section className="px-[4vw] pb-32 w-full">
+      <section className="px-[4vw] pb-32 pt-20 w-full bg-[var(--background)]">
         <div className="border border-[var(--foreground)]/15 p-10 md:p-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div>
             <h2 className="text-3xl md:text-5xl font-semibold leading-tight max-w-xl">
