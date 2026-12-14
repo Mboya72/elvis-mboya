@@ -1,47 +1,45 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PROJECT_NAMES = [
-  "Human Form Study",
-  "Interior Light",
-  "Project 21",
-  "Shadow Portraits",
-  "Everyday Objects",
-  "Unit 07 Care",
-  "Motion Practice",
-  "Noonlight Series",
-  "Material Stillness",
-  "Quiet Walk",
-];
+export type SpotlightProject = {
+  slug: string;
+  title: string;
+  image: string;
+};
 
-const PROJECT_IMAGES = [
-  "/img1.jpg",
-  "/img2.jpg",
-  "/img3.jpg",
-  "/img4.jpg",
-  "/img5.jpg",
-  "/img6.jpg",
-  "/img7.jpg",
-  "/img8.jpg",
-  "/img9.jpg",
-  "/img10.jpg",
-];
+interface SpotlightProps {
+  projects: SpotlightProject[];
+  /** Optional custom handler. If omitted, navigates to /work/[slug]. */
+  onSelect?: (project: SpotlightProject, index: number) => void;
+  /** Optional fixed height section label. */
+  eyebrow?: string;
+}
 
-export default function Spotlight() {
+export default function Spotlight({ projects, onSelect, eyebrow }: SpotlightProps) {
+  const router = useRouter();
+
   const spotlightRef = useRef<HTMLElement>(null);
   const indexRef = useRef<HTMLHeadingElement>(null);
   const imagesContainerRef = useRef<HTMLDivElement>(null);
   const namesContainerRef = useRef<HTMLDivElement>(null);
-  const imgRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const nameRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  const imgRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const nameRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  const totalProjectCount = projects.length;
 
   useEffect(() => {
+    if (totalProjectCount === 0) return;
+
     const lenis = new Lenis();
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -50,6 +48,8 @@ export default function Spotlight() {
     };
     gsap.ticker.add(rafCallback);
     gsap.ticker.lagSmoothing(0);
+
+    lenisRef.current = lenis;
 
     const spotlightSection = spotlightRef.current;
     const projectIndex = indexRef.current;
@@ -64,9 +64,10 @@ export default function Spotlight() {
     )
       return;
 
-    const projectImgs = imgRefs.current.filter(Boolean) as HTMLDivElement[];
-    const projectNames = nameRefs.current.filter(Boolean) as HTMLParagraphElement[];
-    const totalProjectCount = projectNames.length;
+    const projectImgs = imgRefs.current.filter(Boolean) as HTMLButtonElement[];
+    const projectNames = nameRefs.current.filter(
+      Boolean
+    ) as HTMLButtonElement[];
 
     const spotlightSectionHeight = spotlightSection.offsetHeight;
     const spotlightSectionPadding = parseFloat(
@@ -103,122 +104,142 @@ export default function Spotlight() {
           "0"
         )}/${String(totalProjectCount).padStart(2, "0")}`;
 
-        gsap.set(projectIndex, {
-          y: progress * moveDistanceIndex,
-        });
-
-        gsap.set(projectImagesContainer, {
-          y: progress * moveDistanceImages,
-        });
+        gsap.set(projectIndex, { y: progress * moveDistanceIndex });
+        gsap.set(projectImagesContainer, { y: progress * moveDistanceImages });
 
         projectImgs.forEach((img) => {
-          const imgRect = img.getBoundingClientRect();
-          const imgTop = imgRect.top;
-          const imgBottom = imgRect.bottom;
-
-          if (
-            imgTop <= imgActivationThreshold &&
-            imgBottom >= imgActivationThreshold
-          ) {
-            gsap.set(img, { opacity: 1 });
-          } else {
-            gsap.set(img, { opacity: 0.5 });
-          }
+          const rect = img.getBoundingClientRect();
+          const active =
+            rect.top <= imgActivationThreshold &&
+            rect.bottom >= imgActivationThreshold;
+          gsap.set(img, { opacity: active ? 1 : 0.5 });
         });
 
         projectNames.forEach((p, index) => {
-          const startProgress = index / totalProjectCount;
-          const endProgress = (index + 1) / totalProjectCount;
-          const projectProgress = Math.max(
+          const start = index / totalProjectCount;
+          const end = (index + 1) / totalProjectCount;
+          const pp = Math.max(
             0,
-            Math.min(
-              1,
-              (progress - startProgress) / (endProgress - startProgress)
-            )
+            Math.min(1, (progress - start) / (end - start))
           );
 
-          gsap.set(p, {
-            y: -projectProgress * moveDistanceNames,
-          });
-
-          if (projectProgress > 0 && projectProgress < 1) {
-            gsap.set(p, { color: "#fff" });
-          } else {
-            gsap.set(p, { color: "#4a4a4a" });
-          }
+          gsap.set(p, { y: -pp * moveDistanceNames });
+          gsap.set(p, { color: pp > 0 && pp < 1 ? "#fff" : "#4a4a4a" });
         });
       },
     });
+
+    scrollTriggerRef.current = trigger;
 
     return () => {
       trigger.kill();
       gsap.ticker.remove(rafCallback);
       lenis.destroy();
+      scrollTriggerRef.current = null;
+      lenisRef.current = null;
     };
-  }, []);
+  }, [totalProjectCount]);
+
+  const accessProject = useCallback(
+    (index: number) => {
+      const project = projects[index];
+      if (!project) return;
+
+      // Scroll to this project's slice, then navigate on completion
+      const trigger = scrollTriggerRef.current;
+      const lenis = lenisRef.current;
+
+      const go = () => {
+        if (onSelect) onSelect(project, index);
+        else router.push(`/work/${project.slug}`);
+      };
+
+      if (trigger && lenis) {
+        const slice = (trigger.end - trigger.start) / totalProjectCount;
+        const target = trigger.start + slice * index + slice * 0.5;
+
+        lenis.scrollTo(target, {
+          duration: 0.8,
+          onComplete: go,
+        });
+      } else {
+        go();
+      }
+    },
+    [projects, totalProjectCount, onSelect, router]
+  );
+
+  if (totalProjectCount === 0) return null;
 
   return (
-    <>
+    <section
+      ref={spotlightRef}
+      className="spotlight relative h-svh w-full overflow-hidden p-8"
+    >
+      {eyebrow && (
+        <p className="absolute left-10 top-2 text-sm uppercase tracking-[0.2em] text-[var(--main)]">
+          {eyebrow}
+        </p>
+      )}
 
-      {/* Spotlight */}
-      <section
-        ref={spotlightRef}
-        className="spotlight relative h-svh w-full overflow-hidden p-8"
+      {/* Project Index */}
+      <div className="project-index">
+        <h1
+          ref={indexRef}
+          className="font-normal uppercase leading-none will-change-transform"
+          style={{ fontSize: "clamp(3rem, 5vw, 7rem)" }}
+        >
+          {`01/${String(totalProjectCount).padStart(2, "0")}`}
+        </h1>
+      </div>
+
+      {/* Images */}
+      <div
+        ref={imagesContainerRef}
+        className="project-images absolute left-1/2 top-0 z-[-1] flex w-[35%] -translate-x-1/2 flex-col gap-2 will-change-transform max-[1000px]:w-[calc(100%-4rem)] max-[1000px]:gap-[25svh]"
+        style={{ padding: "50svh 0" }}
       >
-        {/* Project Index */}
-        <div className="project-index">
-          <h1
-            ref={indexRef}
-            className="text-5xl font-normal uppercase leading-none will-change-transform sm:text-6xl md:text-7xl lg:text-8xl"
-            style={{ fontSize: "clamp(3rem, 5vw, 7rem)" }}
+        {projects.map((project, i) => (
+          <button
+            key={project.slug}
+            type="button"
+            ref={(el) => {
+              imgRefs.current[i] = el;
+            }}
+            onClick={() => accessProject(i)}
+            aria-label={`Open project: ${project.title}`}
+            className="project-img group aspect-video w-full cursor-pointer overflow-hidden opacity-50 transition-opacity duration-300 ease-out hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--main)]"
           >
-            01/10
-          </h1>
-        </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.image}
+              alt={project.title}
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+          </button>
+        ))}
+      </div>
 
-        {/* Project Images */}
-        <div
-          ref={imagesContainerRef}
-          className="project-images absolute left-1/2 top-0 z-[-1] flex w-[35%] -translate-x-1/2 flex-col gap-2 will-change-transform max-[1000px]:w-[calc(100%-4rem)] max-[1000px]:gap-[25svh]"
-          style={{ padding: "50svh 0" }}
-        >
-          {PROJECT_IMAGES.map((src, i) => (
-            <div
-              key={i}
-              ref={(el) => {
-                imgRefs.current[i] = el;
-              }}
-              className="project-img aspect-video w-full overflow-hidden opacity-50 transition-all duration-300 ease-out"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={src}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Project Names */}
-        <div
-          ref={namesContainerRef}
-          className="project-names absolute bottom-8 right-8 flex flex-col items-end"
-        >
-          {PROJECT_NAMES.map((name, i) => (
-            <p
-              key={i}
-              ref={(el) => {
-                nameRefs.current[i] = el;
-              }}
-              className="project-name text-2xl font-medium leading-tight will-change-transform transition-colors duration-300 ease-out max-[1000px]:!text-white"
-              style={{ color: "#4a4a4a" }}
-            >
-              {name}
-            </p>
-          ))}
-        </div>
-      </section>
-    </>
+      {/* Names */}
+      <div
+        ref={namesContainerRef}
+        className="project-names absolute bottom-8 right-8 flex flex-col items-end"
+      >
+        {projects.map((project, i) => (
+          <button
+            key={project.slug}
+            type="button"
+            ref={(el) => {
+              nameRefs.current[i] = el;
+            }}
+            onClick={() => accessProject(i)}
+            className="project-name cursor-pointer text-2xl font-medium leading-tight will-change-transform transition-colors duration-300 ease-out hover:!text-white focus-visible:!text-white focus-visible:outline-none max-[1000px]:!text-white"
+            style={{ color: "#4a4a4a" }}
+          >
+            {project.title}
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }

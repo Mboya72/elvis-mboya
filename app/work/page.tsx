@@ -122,7 +122,14 @@ export default function Work() {
       </section>
 
       {/* SERVICES — Lenis smooth scroll + growing image rows */}
-      <Spotlight />
+      <Spotlight
+        projects={projects.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          image: p.image,
+        }))}
+        eyebrow="Featured Work"
+      />
 
       {/* CTA */}
       <section className="px-[4vw] pb-32 pt-20 w-full bg-[var(--background)]">
