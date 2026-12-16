@@ -4,79 +4,13 @@ import { ServiceSection } from "@/components/ServiceSection";
 import Spotlight from "@/components/Spotlight";
 import {WorkSection} from "@/components/WorkSection";
 import Link from "next/link";
+import { projects } from "@/lib/projects";
 
 export const metadata = {
   title: "Work — Elvis Mboya Designs",
   description:
     "Selected projects in brand identity, interface design, and web development for brands, startups, and entrepreneurs.",
 };
-
-type Project = {
-  slug: string;
-  title: string;
-  client: string;
-  year: string;
-  category: string;
-  image: string;
-  description: string;
-  featured?: boolean;
-};
-
-const projects: Project[] = [
-  {
-    slug: "dentists-at-the-place",
-    title: "Dentists at the Place",
-    client: "Healthcare",
-    year: "2024",
-    category: "Brand Identity · Web",
-    image: "/images/dentists-at-the-place.png",
-    description:
-      "A calm, clinical brand system and patient portal for a modern dental practice.",
-    featured: true,
-  },
-  {
-    slug: "konfidental",
-    title: "Konfidental",
-    client: "Fintech",
-    year: "2024",
-    category: "UI / UX · Web App",
-    image: "/images/konfidental.png",
-    description:
-      "A confidential document workflow reimagined as a frictionless product interface.",
-    featured: true,
-  },
-  {
-    slug: "32-studio",
-    title: "32 Studio",
-    client: "Creative Agency",
-    year: "2024",
-    category: "Identity · Motion",
-    image: "/images/32tech.png",
-    description:
-      "A kinetic visual identity for a Nairobi-based creative studio.",
-    featured: true,
-  },
-  {
-    slug: "engsoft",
-    title: "Engsoft",
-    client: "Engineering SaaS",
-    year: "2023",
-    category: "Product Design · Web",
-    image: "/images/engsoft.png",
-    description:
-      "A developer-first dashboard for engineering teams shipping infrastructure.",
-  },
-  {
-    slug: "vyee",
-    title: "VYEE",
-    client: "Lifestyle",
-    year: "2023",
-    category: "E-commerce · Brand",
-    image: "/images/vyee.png",
-    description:
-      "A bold commerce experience for a new generation of everyday essentials.",
-  },
-];
 
 export default function Work() {
   const featured = projects.filter((p) => p.featured);

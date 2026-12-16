@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -8,61 +7,9 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { projects } from "@/lib/projects"; // ✅ shared data
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const PROJECTS = [
-  {
-    slug: "dentists-at-the-place",
-    title: "Dentists at the Place",
-    category: "Brand Identity · Web",
-    year: "2024",
-    description:
-      "A calm, clinical brand system and patient portal for a modern dental practice.",
-    image: "/images/dentists-at-the-place.png",
-    alt: "Dentists at the Place",
-  },
-  {
-    slug: "konfidental",
-    title: "Konfidental",
-    category: "UI / UX · Web App",
-    year: "2024",
-    description:
-      "A confidential document workflow reimagined as a frictionless product interface.",
-    image: "/images/konfidental.png",
-    alt: "Konfidental",
-  },
-  {
-    slug: "32-studio",
-    title: "32 Studio",
-    category: "Identity · Motion",
-    year: "2024",
-    description:
-      "A kinetic visual identity for a Nairobi-based creative studio.",
-    image: "/images/32tech.png",
-    alt: "32 Studio",
-  },
-  {
-    slug: "engsoft",
-    title: "Engsoft",
-    category: "Product Design · Web",
-    year: "2023",
-    description:
-      "A developer-first dashboard for engineering teams shipping infrastructure.",
-    image: "/images/engsoft.png",
-    alt: "Engsoft",
-  },
-  {
-    slug: "vyee",
-    title: "VYEE",
-    category: "E-commerce · Brand",
-    year: "2023",
-    description:
-      "A bold commerce experience for a new generation of everyday essentials.",
-    image: "/images/vyee.png",
-    alt: "VYEE",
-  },
-];
 
 export function WorkSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -202,13 +149,13 @@ export function WorkSection() {
           </h2>
 
           <span className="text-white/40 text-sm whitespace-nowrap">
-            {PROJECTS.length.toString().padStart(2, "0")} projects
+            {projects.length.toString().padStart(2, "0")} projects
           </span>
         </div>
       </div>
 
       {/* PROJECTS */}
-      {PROJECTS.map((project) => (
+      {projects.map((project) => (
         <Link
           key={project.slug}
           href={`/work/${project.slug}`}
@@ -252,7 +199,7 @@ export function WorkSection() {
             >
               <Image
                 src={project.image}
-                alt={project.alt}
+                alt={project.title}
                 fill
                 sizes="(max-width: 767px) 100vw, 70vw"
                 className="object-contain p-4 md:p-6 transition-transform duration-700 ease-out group-hover:scale-[1.03]"

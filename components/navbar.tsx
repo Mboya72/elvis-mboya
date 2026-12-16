@@ -28,9 +28,9 @@ export const Navbar = () => {
     // Added backdrop-blur-xl, bg-white/50, border-white/20, and sticky positioning
     <nav
       className={`sticky top-0 z-50 w-full backdrop-blur-lg border-b border-white/20 transition-all duration-300 ${
-        isScrolled 
+        isScrolled
           ? "bg-black/70 shadow-lg" // Stronger glass when scrolled
-          : "bg-black/40"           // Lighter glass at the very top
+          : "bg-black/40" // Lighter glass at the very top
       } text-[var(--foreground)] py-4`}
     >
       <div className="flex justify-between items-center px-[4vw]">
@@ -66,7 +66,7 @@ export const Navbar = () => {
           <Link
             // Glass-like button styling
             className="border border-[var(--foreground)]/10 bg-black/50 backdrop-blur-md font-medium hover:border-[var(--main)] hover:text-[var(--main)] py-2 px-4 text-sm md:text-base whitespace-nowrap transition-all hidden md:block shadow-sm hover:shadow-md"
-            href="#book"
+            href="/#book"
           >
             Get In Touch
           </Link>
@@ -99,7 +99,9 @@ export const Navbar = () => {
       {/* Mobile Menu Dropdown - also glass-like */}
       <div
         className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-          isMobileMenuOpen ? "max-h-96 opacity-100 mt-4 border-t border-white/20" : "max-h-0 opacity-0"
+          isMobileMenuOpen
+            ? "max-h-96 opacity-100 mt-4 border-t border-white/20"
+            : "max-h-0 opacity-0"
         }`}
       >
         <div className="flex flex-col px-[4vw] gap-4 py-6 bg-white/30 backdrop-blur-md">
@@ -121,7 +123,7 @@ export const Navbar = () => {
             );
           })}
           <Link
-            href="#book"
+            href="/#book"
             onClick={() => setIsMobileMenuOpen(false)}
             className="border border-[var(--foreground)]/10 bg-[var(--background)]/50 text-center font-medium py-2 px-4 mt-2 hover:border-[var(--main)] hover:text-[var(--main)] transition-all shadow-sm"
           >

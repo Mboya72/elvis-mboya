@@ -44,7 +44,6 @@ export default function ContactSection() {
 
   return (
     <section 
-      id="book" 
       className="flex min-h-screen w-full items-center bg-[var(--foreground)] px-[4vw] py-16 lg:py-8 text-[#1a1a1a]"
     >
       <div className="mx-auto flex h-full w-full max-w-[1400px] flex-col gap-12 lg:flex-row lg:gap-16">

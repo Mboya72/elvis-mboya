@@ -1,5 +1,5 @@
-// providers/TransitionProvider.tsx
 "use client";
+
 import { useRef, useEffect } from "react";
 import { TransitionRouter } from "next-transition-router";
 import gsap from "gsap";
@@ -37,7 +37,11 @@ export default function TransitionProvider({
     gsap.set(wordsRef.current, { y: "100%" });
 
     // Grid starts completely hidden and inert
-    gsap.set(gridRef.current, { opacity: 0, pointerEvents: "none", visibility: "hidden" });
+    gsap.set(gridRef.current, {
+      opacity: 0,
+      pointerEvents: "none",
+      visibility: "hidden",
+    });
     gsap.set(blocksRef.current, { scaleX: 0 });
 
     return () => splitRef.current?.revert();
@@ -46,7 +50,6 @@ export default function TransitionProvider({
   const animateIn = (next: () => void) => {
     const tl = gsap.timeline({ onComplete: next });
 
-    // Reveal grid visually first
     tl.set(gridRef.current, {
       visibility: "visible",
       opacity: 1,
@@ -105,19 +108,15 @@ export default function TransitionProvider({
     <TransitionRouter
       auto
       leave={(next) => {
-        // First navigation: this IS a real click, so mark it
         hasNavigated.current = true;
         const tl = animateIn(next);
         return () => tl.kill();
       }}
       enter={(next) => {
-        // First-ever enter (initial page load) — skip entirely.
-        // Only play the reveal if we actually navigated client-side.
         if (!hasNavigated.current) {
           next();
           return;
         }
-
         const tl = animateOut(next);
         return () => tl.kill();
       }}

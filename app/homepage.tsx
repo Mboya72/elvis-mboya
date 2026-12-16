@@ -180,7 +180,7 @@ export const Homepage = () => {
       </section>
 
       {/* CONTACT SECTION */}
-      <section className="w-full">
+      <section id="book" className="w-full scroll-mt-20">
         <ContactSection />
       </section>
 
