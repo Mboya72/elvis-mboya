@@ -16,7 +16,7 @@ export default function MagneticGrid() {
     const firstItem = container.querySelector<HTMLElement>(".grid-item");
 
     const highlightColors = [
-      "#E24E1B", "#4381C1", "#F79824", "#04A777",
+      "#9EB9C9", "#4381C1", "#F79824", "#04A777",
       "#5B8C5A", "#2176FF", "#818D92", "#22AAA1",
     ];
 
@@ -63,11 +63,11 @@ export default function MagneticGrid() {
 
   // Define your clients with their project links
   const clients = [
-    { name: "Dentists at the Place", img: "/images/dentists-at-the-place.png", alt: "Dentists", href: "/projects/dentists-at-the-place", imgWidth: "w-[60%]", bg: "bg-[#ccff00]" },
-    { name: "Konfidental", img: "/images/konfidental.png", alt: "Konfidental", href: "/projects/konfidental", imgWidth: "w-[70%]", bg: "bg-white" },
-    { name: "32 Studio", img: "/images/32tech.png", alt: "32 Studio", href: "/projects/32-studio", imgWidth: "w-[80%]", bg: "bg-[#1a1a1a]" },
-    { name: "Engsoft", img: "/images/engsoft.png", alt: "Engsoft", href: "/projects/engsoft", imgWidth: "w-[40%]", bg: "bg-white" },
-    { name: "VYEE", img: "/images/vyee.png", alt: "vyee", href: "/projects/vyee", imgWidth: "w-[40%]", bg: "bg-[#eef5fc]" },
+    { name: "Dentists at the Place", img: "/images/dentists-at-the-place.png", alt: "Dentists", href: "/work/dentists-at-the-place", imgWidth: "w-[60%]", bg: "bg-[#ccff00]" },
+    { name: "Konfidental", img: "/images/konfidental.png", alt: "Konfidental", href: "/work/konfidental", imgWidth: "w-[70%]", bg: "bg-white" },
+    { name: "32 Studio", img: "/images/32tech.png", alt: "32 Studio", href: "/work/32-studio", imgWidth: "w-[80%]", bg: "bg-[#1a1a1a]" },
+    { name: "Engsoft", img: "/images/engsoft.png", alt: "Engsoft", href: "/work/engsoft", imgWidth: "w-[40%]", bg: "bg-white" },
+    { name: "VYEE", img: "/images/vyee.png", alt: "vyee", href: "/work/vyee", imgWidth: "w-[40%]", bg: "bg-[#eef5fc]" },
   ];
 
   return (

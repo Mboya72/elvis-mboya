@@ -108,32 +108,36 @@ export default function StickyCards() {
       bgClass: "bg-[#3d2fa9]",
       zClass: "z-[5]",
       label: "Quiet Control",
-      title: "Signal Drift",
-      img: "/card-img-1.jpg",
+      title: "Dentists @ the place",
+      img: "/images/dentists-at-the-place1.png",
+      href: "/work/dentists-at-the-place",
     },
     {
       id: "card-2",
       bgClass: "bg-[#ff7722]",
       zClass: "z-[4]",
       label: "Fluid Structures",
-      title: "Skyline Drift",
-      img: "/card-img-2.jpg",
+      title: "Konfidental Clinic",
+      img: "/images/konfidental-clinic1.png",
+      href: "/works/skyline-drift",
     },
     {
       id: "card-3",
       bgClass: "bg-[#ff3d33]",
       zClass: "z-[3]",
       label: "Wired Thought",
-      title: "Neural Assembly",
-      img: "/card-img-3.jpg",
+      title: "Engsoft",
+      img: "/images/engsoft1.png",
+      href: "/works/neural-assembly",
     },
     {
       id: "card-4",
       bgClass: "bg-[#785f47]",
       zClass: "z-[2]",
       label: "Silent Repetition",
-      title: "Learning Loop",
-      img: "/card-img-4.jpg",
+      title: "Vyee Technologies",
+      img: "/images/vyee1.png",
+      href: "/works/learning-loop",
     },
   ];
 
@@ -150,10 +154,11 @@ export default function StickyCards() {
       {/* Cards Container - shifted up slightly to make room for the button */}
       <div className="absolute inset-0 z-10 flex h-full w-full items-center justify-center top-[-4vh]">
         {cardData.map((card, i) => (
-          <div
+          <Link
             key={card.id}
+            href={card.href}
             ref={(el) => {
-              if (el) cardsRef.current[i] = el;
+              if (el) cardsRef.current[i] = el as unknown as HTMLDivElement;
             }}
             className={`absolute left-1/2 top-1/2 flex h-[72%] w-[calc(100%-4rem)] origin-bottom flex-col items-center justify-center gap-4 rounded-2xl p-10 text-white will-change-transform md:h-[60%] md:w-[65%] md:flex-row ${card.bgClass} ${card.zClass}`}
           >
@@ -161,9 +166,24 @@ export default function StickyCards() {
               <p className="font-[family-name:var(--font-dm-mono)] text-[0.9rem] uppercase">
                 {card.label}
               </p>
-              <h1 className="font-[family-name:var(--font-barlow)] text-[3rem] font-extrabold uppercase leading-none">
-                {card.title}
-              </h1>
+              <div className="flex flex-col gap-3">
+                <h1 className="font-[family-name:var(--font-barlow)] text-[3rem] font-extrabold uppercase leading-none">
+                  {card.title}
+                </h1>
+                <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest opacity-70 transition-opacity duration-300 group-hover:opacity-100">
+                  View project
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
             </div>
             <div className="relative h-full w-full flex-1 overflow-hidden rounded-xl md:w-auto">
               <Image
@@ -171,26 +191,26 @@ export default function StickyCards() {
                 alt={card.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
+                className="object-contain rounded-2xl"
               />
             </div>
-          </div>
+          </Link>
         ))}
       </div>
 
       {/* More Works Button - Absolute positioned at the bottom */}
       <div className="absolute bottom-8 left-0 z-20 flex w-full justify-center md:bottom-12">
         <Link
-          href="/works" 
+          href="/works"
           className="group relative flex items-center gap-4 overflow-hidden rounded-full border border-[var(--background)]/30 px-8 py-3 md:py-4 font-[family-name:var(--font-jetbrains)] text-xs md:text-sm font-medium uppercase tracking-widest text-[var(--background)] transition-all duration-300 hover:border-[var(--main)]"
         >
           {/* Background Hover Fill */}
           <div className="absolute inset-0 h-full w-0 bg-[var(--main)] transition-all duration-500 ease-out group-hover:w-full" />
-          
+
           <span className="relative z-10 transition-colors duration-300 group-hover:text-[#0a0a0a]">
             View More Works
           </span>
-          
+
           <div className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--background)] text-[var(--foreground)] transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-[#0a0a0a] group-hover:text-[var(--main)]">
             <svg
               width="16"
